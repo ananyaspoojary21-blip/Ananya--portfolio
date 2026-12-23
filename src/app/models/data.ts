@@ -4,7 +4,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/ananya-b231b42a0/',
   resume: 'resume/Ananya-S-Poojary-Resume.pdf',
 };
-export const nav = ['home', 'about', 'skills', 'experience', 'projects', 'certifications', 'contact'];
+export const nav = ['home', 'about', 'skills', 'projects', 'experience', 'certifications', 'education', 'contact'];
 export const roles = ['Cloud Computing Enthusiast', 'DevOps Engineer', 'Cloud Infrastructure Enthusiast', 'Aspiring SRE'];
 const s = (name: string, icon = '') => ({ name, icon });
 export const skills = [

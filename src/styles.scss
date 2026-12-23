@@ -14,6 +14,11 @@ section{max-width:1150px;margin:auto;padding:72px 24px}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;min-height:calc(100svh - 70px);position:relative}
 h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.1;margin:0}.hero h1{white-space:nowrap}.caret{color:var(--violet);animation:blink 1s steps(1) infinite}.typed{color:var(--mint);min-height:1.7em}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.social-links{gap:10px}
+.social-link{display:inline-grid;flex:0 0 42px;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--mint);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.social-link svg{width:21px;height:21px}
+.social-link:hover{transform:translateY(-2px);border-color:var(--violet);box-shadow:0 6px 18px #8b5cf644}
+.social-link:focus-visible{border-color:var(--violet)}
 .btn{display:inline-block;background:var(--fill);color:#fff;border:1px solid var(--fill);border-radius:8px;padding:10px 18px;font:inherit;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px #8b5cf666}.ghost{background:none;color:var(--text)}
 :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
