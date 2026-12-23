@@ -4,7 +4,7 @@ import { links, roles } from '../models/data';
 <section id="home" class="hero">
  <div>
   <p class="mint mono">Hello, I'm</p>
-  <h1>Ananya S Poojary<span class="caret">_</span></h1>
+  <h1>Ananya S Poojary<span class="caret">..!</span></h1>
   <h2>Cloud Computing &amp; DevOps Engineer</h2>
   <p class="typed mono" aria-hidden="true">$ whoami → {{ typed() }}▌</p>
   <p class="muted">I build and automate cloud-native infrastructure, implement CI/CD pipelines, and explore scalable deployment solutions using modern DevOps and cloud technologies.</p>
@@ -14,7 +14,7 @@ import { links, roles } from '../models/data';
   <div class="row mono"><a [href]="l.github" target="_blank" rel="noopener">GitHub</a><a [href]="l.linkedin" target="_blank" rel="noopener">LinkedIn</a><a [href]="'mailto:' + l.email">Email</a></div>
  </div>
  <div class="photo">
-  <img src="images/ananya.jpg" alt="Portrait of Ananya S Poojary" width="800" height="933" fetchpriority="high">
+  <img src="images/ananya.jpeg" alt="Portrait of Ananya S Poojary" width="800" height="933" fetchpriority="high">
   @for (b of badges; track b[0]; let i = $index) { <span class="badge" [class]="'badge b' + i"><img [src]="'icons/' + b[1] + '.svg'" alt="">{{ b[0] }}</span> }
  </div>
  <a class="scroll mono" href="#about">scroll ↓</a>

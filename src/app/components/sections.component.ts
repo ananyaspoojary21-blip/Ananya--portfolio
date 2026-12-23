@@ -12,12 +12,13 @@ import * as d from '../models/data';
  <div class="grid">@for (c of d.skills; track c.title) { <div class="card lift reveal"><h3>{{ c.title }}</h3><ul class="chips">
   @for (s of c.items; track s.name) { <li>@if (s.icon) { <img [src]="'icons/' + s.icon + '.svg'" alt="" loading="lazy"> }{{ s.name }}</li> }</ul></div> }</div>
 </section>
-<section id="experience"><h2 class="head"><i>03</i> Experience</h2>
+<section id="experience"><h2 class="head"><i>04</i> Experience</h2>
  <ol class="timeline">@for (e of d.experience; track e.title) { <li class="card reveal"><span class="mint mono">{{ e.date }}</span><h3>{{ e.title }}</h3><b>{{ e.org }}</b><p class="muted">{{ e.text }}</p></li> }</ol>
 </section>
-<section id="projects"><h2 class="head"><i>04</i> Featured projects</h2>
+<section id="projects"><h2 class="head"><i>03</i> Featured projects</h2>
  <div class="grid wide">@for (p of d.projects; track p.title; let i = $index) { <article class="card project lift reveal">
-  <div class="shot project-cover"><span class="project-number mono">{{ p.number }}</span><span class="project-category">{{ p.category }}</span></div>
+  <div class="project-visual"><img class="project-image" [src]="p.image" [alt]="p.imageAlt" width="1440" height="900" loading="lazy"></div>
+  <span class="project-category">{{ p.category }}</span>
   <h3>{{ p.title }}</h3>
   <p class="muted">{{ p.text }}</p>
   <ul class="chips">@for (t of p.tech; track t) { <li>{{ t }}</li> }</ul>

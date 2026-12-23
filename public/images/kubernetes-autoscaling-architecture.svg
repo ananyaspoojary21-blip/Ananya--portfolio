@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">Kubernetes autoscaling lab architecture</title>
+  <desc id="description">A React research console sends workload requests to a Dockerized Flask service deployed on Kubernetes. HPA controls replica scaling, while Prometheus metrics are observed separately. The LLM advisory concept is disconnected and has no path to change replicas.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#182338"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 11 6 1 11" fill="none" stroke="#5eead4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </marker>
+    <marker id="violetArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 11 6 1 11" fill="none" stroke="#8b5cf6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#f9fafb}
+      .eyebrow{fill:#5eead4;font-size:18px;font-weight:700;letter-spacing:3px}
+      .title{font-size:38px;font-weight:700}
+      .subtitle{fill:#94a3b8;font-size:21px}
+      .card{fill:#1f2937;stroke:#374151;stroke-width:2}
+      .cluster{fill:#111827;stroke:#8b5cf6;stroke-width:3;stroke-dasharray:12 9}
+      .accent{fill:#5eead4;font-size:24px;font-weight:700}
+      .body{fill:#cbd5e1;font-size:19px}
+      .small{fill:#94a3b8;font-size:16px}
+      .line{fill:none;stroke:#5eead4;stroke-width:3;marker-end:url(#arrow)}
+      .violet{fill:none;stroke:#8b5cf6;stroke-width:3;marker-end:url(#violetArrow)}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#background)"/>
+  <circle cx="1300" cy="95" r="180" fill="#8b5cf6" opacity=".08"/>
+  <text class="eyebrow" x="72" y="72">KUBERNETES · RESEARCH LAB</text>
+  <text class="title" x="72" y="125">LLM-Assisted Autoscaling Lab</text>
+  <text class="subtitle" x="72" y="164">Observe workload behavior; keep replica control with Kubernetes HPA</text>
+
+  <rect class="card" x="65" y="300" width="280" height="215" rx="22"/>
+  <rect x="98" y="332" width="42" height="42" rx="11" fill="#8b5cf6"/>
+  <path d="M110 344h18m-18 9h18m-18 9h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <text class="accent" x="98" y="414">React console</text>
+  <text class="body" x="98" y="451">Run + inspect workloads</text>
+  <text class="small" x="98" y="484">History stored in browser</text>
+
+  <rect class="cluster" x="390" y="205" width="690" height="485" rx="28"/>
+  <text class="eyebrow" x="425" y="247">KUBERNETES CLUSTER</text>
+  <rect class="card" x="435" y="290" width="365" height="265" rx="22"/>
+  <rect x="468" y="320" width="235" height="30" rx="15" fill="#8b5cf6" opacity=".28"/>
+  <text class="small" x="484" y="341">KUBERNETES DEPLOYMENT</text>
+  <text class="accent" x="468" y="397">Flask workload app</text>
+  <text class="body" x="468" y="438">Docker container · Python</text>
+  <text class="body" x="468" y="478">/cpu · /work</text>
+  <text class="small" x="468" y="515">Bounded CPU · /metrics</text>
+
+  <rect class="card" x="840" y="290" width="205" height="180" rx="22"/>
+  <text class="accent" x="868" y="338">HPA</text>
+  <text class="body" x="868" y="376">CPU target</text>
+  <text class="body" x="868" y="408">1–5 replicas</text>
+  <text class="small" x="868" y="444">Actual scaler</text>
+  <text class="small" x="435" y="630">Deployment runs the container; HPA updates replica count from CPU utilization.</text>
+
+  <rect class="card" x="1140" y="280" width="235" height="190" rx="22"/>
+  <circle cx="1180" cy="321" r="13" fill="#5eead4" opacity=".8"/>
+  <text class="accent" x="1170" y="370">Prometheus</text>
+  <text class="body" x="1170" y="407">Scrapes /metrics</text>
+  <text class="small" x="1170" y="443">ServiceMonitor manifest</text>
+
+  <path class="line" d="M345 405h80"/>
+  <text class="small" x="350" y="386">workload request</text>
+  <path class="violet" d="M840 380h-45"/>
+  <text class="small" x="808" y="275">CPU scaling</text>
+  <path class="line" d="M800 500h325v-125h5"/>
+  <text class="small" x="930" y="520">metrics scrape</text>
+
+  <rect x="520" y="735" width="855" height="112" rx="20" fill="#1f2937" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="9 8"/>
+  <text x="552" y="778" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="21" font-weight="700">LLM advisory concept · shadow-only · not connected</text>
+  <text class="small" x="552" y="815">UI guardrail only; no live model, no Kubernetes write access, no replica-control path.</text>
+  <text class="small" x="72" y="882">Prometheus endpoint + ServiceMonitor are present; full monitoring stack and Grafana are not included.</text>
+</svg>

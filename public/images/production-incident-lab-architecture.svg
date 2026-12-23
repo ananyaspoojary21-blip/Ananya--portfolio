@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">Production Incident Lab microservices architecture</title>
+  <desc id="description">Docker Compose runs a React frontend, FastAPI gateway, Product, Order and simulated Payment services, and PostgreSQL. The Order service calls Product and Payment and persists orders. The application is a healthy-baseline lab without failure injection.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#182338"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 11 6 1 11" fill="none" stroke="#5eead4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#f9fafb}
+      .eyebrow{fill:#5eead4;font-size:18px;font-weight:700;letter-spacing:3px}
+      .title{font-size:38px;font-weight:700}
+      .subtitle{fill:#94a3b8;font-size:21px}
+      .stack{fill:#111827;stroke:#8b5cf6;stroke-width:3;stroke-dasharray:12 9}
+      .card{fill:#1f2937;stroke:#374151;stroke-width:2}
+      .accent{fill:#5eead4;font-size:23px;font-weight:700}
+      .body{fill:#cbd5e1;font-size:18px}
+      .small{fill:#94a3b8;font-size:16px}
+      .line{fill:none;stroke:#5eead4;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#background)"/>
+  <circle cx="1300" cy="85" r="180" fill="#8b5cf6" opacity=".08"/>
+  <text class="eyebrow" x="72" y="72">PRODUCTION INCIDENT LAB · HEALTHY BASELINE</text>
+  <text class="title" x="72" y="125">Microservices request path</text>
+  <text class="subtitle" x="72" y="164">A Compose-managed application stack for orders, simulated payments and service health</text>
+
+  <rect class="stack" x="65" y="205" width="1310" height="610" rx="28"/>
+  <rect x="95" y="225" width="242" height="42" rx="21" fill="#8b5cf6" opacity=".25"/>
+  <text class="eyebrow" x="120" y="253">DOCKER COMPOSE</text>
+
+  <rect class="card" x="110" y="370" width="240" height="190" rx="22"/>
+  <text class="accent" x="142" y="420">React frontend</text>
+  <text class="body" x="142" y="460">Catalog + order console</text>
+  <text class="small" x="142" y="510">Browser UI</text>
+
+  <rect class="card" x="430" y="370" width="250" height="190" rx="22"/>
+  <text class="accent" x="462" y="420">API Gateway</text>
+  <text class="body" x="462" y="460">FastAPI · port 8000</text>
+  <text class="small" x="462" y="510">Single frontend entry</text>
+
+  <rect class="card" x="790" y="285" width="230" height="165" rx="22"/>
+  <text class="accent" x="820" y="335">Product Service</text>
+  <text class="body" x="820" y="375">FastAPI catalog</text>
+  <text class="small" x="820" y="415">Health endpoint</text>
+
+  <rect class="card" x="790" y="520" width="230" height="185" rx="22"/>
+  <text class="accent" x="820" y="570">Order Service</text>
+  <text class="body" x="820" y="610">FastAPI + SQLAlchemy</text>
+  <text class="small" x="820" y="650">Creates + traces orders</text>
+  <text class="small" x="820" y="680">Health endpoint</text>
+
+  <rect class="card" x="1110" y="390" width="225" height="155" rx="22"/>
+  <text class="accent" x="1140" y="440">Payment Service</text>
+  <text class="body" x="1140" y="480">Simulated success</text>
+  <text class="small" x="1140" y="520">Health endpoint</text>
+
+  <rect class="card" x="1110" y="605" width="225" height="145" rx="22"/>
+  <ellipse cx="1150" cy="644" rx="20" ry="8" fill="none" stroke="#5eead4" stroke-width="3"/>
+  <path d="M1130 644v24c0 5 9 9 20 9s20-4 20-9v-24m-40 12c0 5 9 9 20 9s20-4 20-9" fill="none" stroke="#5eead4" stroke-width="3"/>
+  <text class="accent" x="1185" y="655">PostgreSQL</text>
+  <text class="small" x="1140" y="718">Persists orders</text>
+
+  <path class="line" d="M350 465h70"/>
+  <path class="line" d="M680 435C730 435 735 365 780 365"/>
+  <path class="line" d="M680 495C730 495 735 610 780 610"/>
+  <path class="line" d="M905 520v-60"/>
+  <path class="line" d="M1020 610h70v-135h10"/>
+  <path class="line" d="M1020 650h70v25h10"/>
+  <text class="small" x="695" y="345">catalog</text>
+  <text class="small" x="695" y="570">orders</text>
+  <text class="small" x="1027" y="450">payment call</text>
+  <text class="small" x="1028" y="695">persist</text>
+
+  <text class="small" x="110" y="780">Health checks are included for gateway, services and database. No failure injection or incident simulation is implemented.</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">AWS EBS snapshot cost optimization architecture</title>
+  <desc id="description">EventBridge invokes Lambda, which reads EC2 and EBS snapshot data, validates opt-in tags, age and volume attachment, then reports in dry-run mode or deletes only when explicitly enabled. CloudWatch and SNS provide reporting.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#182338"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 11 6 1 11" fill="none" stroke="#5eead4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#f9fafb}
+      .eyebrow{fill:#5eead4;font-size:18px;font-weight:700;letter-spacing:3px}
+      .title{font-size:38px;font-weight:700}
+      .subtitle{fill:#94a3b8;font-size:21px}
+      .card{fill:#1f2937;stroke:#374151;stroke-width:2}
+      .accent{fill:#5eead4;font-size:25px;font-weight:700}
+      .body{fill:#cbd5e1;font-size:20px}
+      .small{fill:#94a3b8;font-size:17px}
+      .line{fill:none;stroke:#5eead4;stroke-width:3;marker-end:url(#arrow)}
+      .dash{fill:none;stroke:#8b5cf6;stroke-width:3;stroke-dasharray:9 9;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#background)"/>
+  <circle cx="1330" cy="90" r="180" fill="#8b5cf6" opacity=".08"/>
+  <text class="eyebrow" x="72" y="72">AWS · SERVERLESS LIFECYCLE</text>
+  <text class="title" x="72" y="125">EBS Snapshot Cost Optimization</text>
+  <text class="subtitle" x="72" y="164">Scheduled discovery with explicit safety checks before any cleanup action</text>
+
+  <rect class="card" x="70" y="240" width="270" height="220" rx="22"/>
+  <circle cx="110" cy="285" r="16" fill="#8b5cf6"/>
+  <text class="accent" x="100" y="340">EventBridge</text>
+  <text class="body" x="100" y="379">Scheduler</text>
+  <text class="small" x="100" y="420">Invokes Lambda on schedule</text>
+
+  <rect class="card" x="400" y="240" width="270" height="220" rx="22"/>
+  <rect x="430" y="267" width="44" height="44" rx="12" fill="#8b5cf6"/>
+  <path d="M452 276v26m-10-13h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <text class="accent" x="430" y="350">AWS Lambda</text>
+  <text class="body" x="430" y="389">Python + Boto3</text>
+  <text class="small" x="430" y="428">Inspects running instances</text>
+
+  <rect class="card" x="730" y="240" width="280" height="220" rx="22"/>
+  <path d="M772 285h44m-44 20h60m-60 20h34" stroke="#5eead4" stroke-width="5" stroke-linecap="round"/>
+  <text class="accent" x="770" y="370">EC2 / EBS APIs</text>
+  <text class="body" x="770" y="408">Volumes + snapshots</text>
+  <text class="small" x="770" y="438">Account-owned inventory</text>
+
+  <rect class="card" x="1070" y="210" width="300" height="300" rx="22"/>
+  <text class="accent" x="1100" y="256">Eligibility checks</text>
+  <circle cx="1115" cy="300" r="8" fill="#5eead4"/>
+  <text class="body" x="1135" y="307">AutoDelete=true tag</text>
+  <circle cx="1115" cy="352" r="8" fill="#5eead4"/>
+  <text class="body" x="1135" y="359">Age ≥ 30 days</text>
+  <circle cx="1115" cy="404" r="8" fill="#5eead4"/>
+  <text class="body" x="1135" y="411">Source volume not</text>
+  <text class="body" x="1135" y="438">attached to running EC2</text>
+  <text class="small" x="1100" y="478">All checks must pass</text>
+
+  <path class="line" d="M340 350h50"/>
+  <path class="line" d="M670 350h50"/>
+  <path class="line" d="M1010 350h50"/>
+
+  <text class="eyebrow" x="72" y="570">SAFE OUTCOMES</text>
+  <rect class="card" x="70" y="610" width="390" height="180" rx="22"/>
+  <text class="accent" x="102" y="661">DRY_RUN = True</text>
+  <text class="body" x="102" y="703">Default: report eligible snapshots</text>
+  <text class="small" x="102" y="746">No snapshot is deleted</text>
+
+  <rect class="card" x="500" y="610" width="390" height="180" rx="22"/>
+  <text class="accent" x="532" y="661">Explicit live mode</text>
+  <text class="body" x="532" y="703">Deletion only when DRY_RUN=False</text>
+  <text class="small" x="532" y="746">Safety checks still apply</text>
+
+  <rect class="card" x="930" y="610" width="440" height="180" rx="22"/>
+  <text class="accent" x="962" y="661">Execution reporting</text>
+  <text class="body" x="962" y="703">CloudWatch Logs + SNS alerts</text>
+  <text class="small" x="962" y="746">SNS reports eligible / deleted IDs</text>
+
+  <path class="line" d="M1170 510v38H350v52"/>
+  <path class="line" d="M1170 510v38H695v52"/>
+  <path class="dash" d="M535 460v70h615v70"/>
+  <text class="small" x="850" y="516">run summary</text>
+  <text class="small" x="72" y="846">No savings estimate is shown; the project provides lifecycle identification and guarded cleanup.</text>
+</svg>
