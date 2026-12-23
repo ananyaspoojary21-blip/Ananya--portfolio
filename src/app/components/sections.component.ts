@@ -17,12 +17,14 @@ import * as d from '../models/data';
 </section>
 <section id="projects"><h2 class="head"><i>04</i> Featured projects</h2>
  <div class="grid wide">@for (p of d.projects; track p.title; let i = $index) { <article class="card project lift reveal">
-  <div class="shot">@if (p.image) { <img [src]="p.image" [alt]="p.title + ' screenshot'" loading="lazy"> } @else { @for (f of p.flow; track f) { <span>{{ f }}</span> } }</div>
+  <div class="shot project-cover"><span class="project-number mono">{{ p.number }}</span><span class="project-category">{{ p.category }}</span></div>
   <h3>{{ p.title }}</h3>
+  <p class="muted">{{ p.text }}</p>
   <ul class="chips">@for (t of p.tech; track t) { <li>{{ t }}</li> }</ul>
-  @if (open() === i) { <p class="muted">{{ p.text }}</p> }
-  <div class="row"><button class="btn" (click)="open.set(open() === i ? -1 : i)" [attr.aria-expanded]="open() === i">{{ open() === i ? 'Hide details' : 'View details' }}</button>
-   @if (p.repo) { <a class="btn ghost" [href]="p.repo" target="_blank" rel="noopener">GitHub</a> } @else { <span class="muted">Repository link coming soon</span> }</div>
+  <p class="muted project-details" [id]="'project-details-' + i" [hidden]="open() !== i">{{ p.details }}</p>
+  <div class="row"><button class="btn" (click)="open.set(open() === i ? -1 : i)" [attr.aria-expanded]="open() === i" [attr.aria-controls]="'project-details-' + i">{{ open() === i ? 'Hide details' : 'View details' }}</button>
+   <a class="btn ghost" [href]="p.repo" target="_blank" rel="noopener noreferrer">GitHub</a>
+   @if (p.liveUrl) { <a class="btn ghost" [href]="p.liveUrl" target="_blank" rel="noopener noreferrer">Live Demo</a> }</div>
  </article> }</div>
 </section>
 <section id="leadership"><h2 class="head"><i>05</i> Leadership</h2>
