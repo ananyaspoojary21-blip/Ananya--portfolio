@@ -68,7 +68,7 @@ export const certifications = [
   { name: 'Theory of Computation', by: 'NPTEL' },
 ];
 export const education = [
-  { year: '2027', name: 'B.Tech Computer Science (Cloud Computing)', place: 'Alliance University, Bengaluru', score: 'CGPA 8.79' },
-  { year: '2022', name: 'Class XII', place: 'KSEAB', score: '93.5%' },
-  { year: '2020', name: 'Class X', place: 'KSEAB', score: '93.6%' },
+  { year: '2027', name: 'B.Tech in Computer Science (Cloud Computing Specialization)', place: 'Alliance University, Bengaluru', score: 'CGPA: 8.79' },
+  { year: '2022', name: 'Class XII (PUC)', place: 'Vani Pre University College, Belthangady', score: 'Board: KSEAB · Percentage: 93.5%' },
+  { year: '2020', name: 'Class X', place: 'Anugraha English Medium School, Ujire', score: 'Board: KSEAB · Percentage: 93.6%' },
 ];
